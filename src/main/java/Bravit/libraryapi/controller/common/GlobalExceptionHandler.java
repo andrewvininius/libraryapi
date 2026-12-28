@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
-    public ErroResposta handleRegistroDuplicadoException(MethodArgumentNotValidException e) {
+    public ErroResposta handleValidationException(MethodArgumentNotValidException e) {
 //        System.out.println("Exception: " + e.getMessage());
         List<FieldError> fieldErrors = e.getFieldErrors();
         List<ErroCampo> listaErros = fieldErrors
