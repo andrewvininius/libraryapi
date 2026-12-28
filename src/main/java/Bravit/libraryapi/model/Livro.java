@@ -2,11 +2,10 @@ package Bravit.libraryapi.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.ToString;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -14,8 +13,10 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table (name = "livro", schema = "public")
+@Table(name = "livro") // schema = "public"
 @Data
+@ToString(exclude = "autor")
+@EntityListeners(AuditingEntityListener.class)
 
 public class Livro {
 
@@ -41,7 +42,7 @@ public class Livro {
     private BigDecimal preco;
 
     @ToString.Exclude
-    @ManyToOne (
+    @ManyToOne(
             //cascade = CascadeType.ALL,
             fetch = FetchType.LAZY
     )
