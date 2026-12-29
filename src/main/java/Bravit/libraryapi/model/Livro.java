@@ -15,7 +15,6 @@ import java.util.UUID;
 @Entity
 @Table(name = "livro") // schema = "public"
 @Data
-@ToString(exclude = "autor")
 @EntityListeners(AuditingEntityListener.class)
 
 public class Livro {
